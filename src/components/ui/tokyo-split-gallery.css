@@ -1,0 +1,353 @@
+.tokyo-split-gallery {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(207, 90, 125, .13), transparent 42%),
+    var(--night);
+  color: var(--cream);
+}
+
+.tokyo-split-gallery__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tokyo-split-gallery__glow {
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(207, 90, 125, .22), transparent 48%);
+  filter: blur(80px);
+  opacity: .8;
+}
+
+.tokyo-split-gallery__copy {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.tokyo-split-gallery__copy-panel {
+  position: absolute;
+  display: flex;
+  width: min(760px, 88vw);
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+}
+
+.tokyo-split-gallery__copy h2 {
+  margin: 0;
+  font: 400 clamp(38px, 5vw, 76px)/1.08 "Space Grotesk", sans-serif;
+  letter-spacing: -.055em;
+  color: var(--cream);
+}
+
+.tokyo-split-gallery__copy h2 span {
+  color: var(--pink);
+}
+
+.tokyo-split-gallery__copy p {
+  width: min(520px, 80vw);
+  margin: clamp(14px, 1.4vw, 22px) 0 0;
+  color: rgba(255, 249, 234, .9);
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: .025em;
+}
+
+.tokyo-split-gallery__cards {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.tokyo-split-gallery__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: default;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tokyo-split-gallery__card:disabled {
+  pointer-events: none;
+}
+
+.tokyo-split-gallery__card:not(:disabled) {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.tokyo-split-gallery__card:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 5px;
+}
+
+.tokyo-split-gallery__card-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 249, 234, .22);
+  border-radius: inherit;
+  box-shadow: 0 20px 60px rgba(48, 19, 34, .2);
+}
+
+.tokyo-split-gallery__card-frame picture,
+.tokyo-split-gallery__card-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tokyo-split-gallery__card-frame img {
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+
+.tokyo-split-gallery__card:not(:disabled):hover img {
+  transform: scale(1.05);
+}
+
+.tokyo-split-gallery__card-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(24, 10, 20, .2), transparent 55%, rgba(255, 255, 255, .16));
+}
+
+.tokyo-split-gallery__hint {
+  position: absolute;
+  right: 0;
+  bottom: 4vh;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--cream);
+  font: 500 10px/1.2 "DM Mono", monospace;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.tokyo-split-gallery__hint i {
+  position: relative;
+  width: 1px;
+  height: 24px;
+  overflow: hidden;
+  background: rgba(59, 32, 44, .22);
+}
+
+.tokyo-split-gallery__hint b {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: 100%;
+  background: var(--pink);
+  animation: tokyo-split-gallery-scroll 1.5s ease-in-out infinite;
+}
+
+@keyframes tokyo-split-gallery-scroll {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+.tokyo-photo-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  padding: 6vh 5vw;
+  background: rgba(34, 15, 25, .94);
+  backdrop-filter: blur(14px);
+}
+
+.tokyo-photo-viewer__figure {
+  display: grid;
+  width: min(1000px, 88vw);
+  max-height: 88vh;
+  justify-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+.tokyo-photo-viewer__image {
+  display: grid;
+  width: 100%;
+  height: min(52vh, 500px);
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.tokyo-photo-viewer__image picture,
+.tokyo-photo-viewer__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+}
+
+.tokyo-photo-viewer__image img {
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.tokyo-photo-viewer__figure figcaption {
+  display: grid;
+  width: min(620px, 90vw);
+  gap: 8px;
+  justify-items: center;
+  color: #fff9ea;
+  text-align: center;
+}
+
+.tokyo-photo-viewer__figure strong {
+  font: 600 18px/1.3 "Space Grotesk", sans-serif;
+}
+
+.tokyo-photo-viewer__location {
+  color: #f5dce5 !important;
+  font-size: 13px;
+}
+
+.tokyo-photo-viewer__details {
+  max-width: 54ch;
+  margin: 0;
+  color: #fff9ea !important;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.tokyo-photo-viewer__address {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 249, 234, .24);
+  border-radius: 6px;
+  color: #fff9ea;
+  font-size: 12px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.tokyo-photo-viewer__address b {
+  flex: 0 0 auto;
+  color: var(--pink);
+}
+
+.tokyo-photo-viewer__close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgba(255, 249, 234, .3);
+  border-radius: 50%;
+  background: rgba(255, 249, 234, .1);
+  color: #fff9ea;
+  font-size: 28px;
+  line-height: 1;
+}
+
+@media (max-width: 700px) {
+  .tokyo-split-gallery__copy {
+    padding: 18px;
+  }
+
+  .tokyo-split-gallery__copy-panel {
+    width: 92vw;
+    padding: 12px;
+  }
+
+  .tokyo-split-gallery__copy h2 {
+    font-size: clamp(32px, 9vw, 48px);
+  }
+
+  .tokyo-split-gallery__copy p {
+    width: min(320px, 84vw);
+    font-size: 13px;
+  }
+
+  .tokyo-split-gallery__hint {
+    bottom: 24px;
+    font-size: 9px;
+  }
+
+  .tokyo-split-gallery__card {
+    border-radius: 4vw;
+  }
+
+  .tokyo-photo-viewer {
+    padding: 70px 16px 30px;
+  }
+
+  .tokyo-photo-viewer__figure {
+    width: 100%;
+  }
+
+  .tokyo-photo-viewer__image {
+    max-width: 100%;
+    width: 100%;
+    height: 42vh;
+  }
+
+  .tokyo-photo-viewer__image picture,
+  .tokyo-photo-viewer__image img {
+    max-height: 100%;
+  }
+
+  .tokyo-photo-viewer__figure figcaption {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .tokyo-photo-viewer__details {
+    font-size: 13px;
+  }
+
+  .tokyo-photo-viewer__address {
+    font-size: 11px;
+  }
+
+  .tokyo-photo-viewer__close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tokyo-split-gallery__hint b {
+    animation: none;
+  }
+}

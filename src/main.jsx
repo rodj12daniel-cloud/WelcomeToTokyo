@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, u
 import { createRoot } from "react-dom/client";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { CircleHelp, House, Images, MapPin, Menu as MenuIcon, TrainFront, X } from "lucide-react";
+import { CircleHelp, House, MapPin, Menu as MenuIcon, TrainFront, X } from "lucide-react";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +12,10 @@ import SakuraEditorialPoster from "./sakura-editorial-poster.jsx";
 import AccordionGallery from "./AccordionGallery.jsx";
 import FlowerLoader from "./FlowerLoader.jsx";
 import ScrollGallery from "./components/ui/scroll-gallery.jsx";
+import TokyoSplitGallery from "./components/ui/tokyo-split-gallery.jsx";
+import OrbitSlider from "./components/ui/orbit-slider.tsx";
+import SushiConveyorMenu from "./components/ui/sushi-conveyor-menu.tsx";
+import EditorialColumnShowcase, { DEFAULT_SHOWCASE_SECTIONS } from "./components/ui/editorial-column-showcase.tsx";
 import OptimizedImage from "./components/OptimizedImage.jsx";
 import { AnimatedTabs } from "./components/ui/animated-tabs.jsx";
 import { CoverflowCarousel } from "./components/ui/coverflow-carousel.jsx";
@@ -31,6 +35,8 @@ gsap.registerPlugin(ScrollTrigger);
 const JapaneseContext = createContext(false);
 const japaneseCopy = {
   TOKYO: "とうきょう",
+  "WELCOME TO": "ようこそ",
+  "SCROLL TO RELEASE": "スクロールして解放",
   HOME: "ほーむ",
   "THINGS TO DO": "とうきょうですること",
   "FIND YOUR WAY": "まちをめぐる",
@@ -66,6 +72,14 @@ const japaneseCopy = {
   "Cherry blossom branch in the foreground": "とうきょうのさくらのえだ",
 };
 
+const MEIJI_JINGU_IMAGE = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Meiji_Jingu_Shrine._Saki_Barrels._%2827915377617%29.jpg/1280px-Meiji_Jingu_Shrine._Saki_Barrels._%2827915377617%29.jpg";
+const TOKYO_PHOTOS = {
+  mtFuji: "/images/tokyo/mt-fuji.jpeg",
+  sensoJi: "/images/tokyo/senso-ji.jpeg",
+  shibuya: "/images/tokyo/shibuya-crossing.jpeg",
+  skytree: "/images/tokyo/tokyo-skytree.jpeg",
+};
+
 const places = [
   {
     number: "01",
@@ -75,7 +89,7 @@ const places = [
     area: "SHIBUYA, TOKYO",
     hours: "OPEN LATE",
     description: "Neon, movement, music and the constant rhythm of Tokyo after dark.",
-    image: "https://images.pexels.com/photos/31001134/pexels-photo-31001134.jpeg?cs=srgb&fm=jpg",
+    image: TOKYO_PHOTOS.shibuya,
   },
   {
     number: "02",
@@ -85,7 +99,7 @@ const places = [
     area: "TAITO, TOKYO",
     hours: "DAY → NIGHT",
     description: "Ancient streets, lanterns and the atmosphere of old Tokyo around Senso-ji.",
-    image: "https://images.pexels.com/photos/14703207/pexels-photo-14703207.jpeg?cs=srgb&fm=jpg",
+    image: TOKYO_PHOTOS.sensoJi,
   },
   {
     number: "03",
@@ -95,7 +109,7 @@ const places = [
     area: "SHIBUYA, TOKYO",
     hours: "SUNRISE → SUNSET",
     description: "A forest sanctuary hidden inside one of the world's busiest cities.",
-    image: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Meiji_Jingu_Shrine._Saki_Barrels._%2827915377617%29.jpg",
+    image: MEIJI_JINGU_IMAGE,
   },
   {
     number: "04",
@@ -115,7 +129,7 @@ const places = [
     area: "SUMIDA, TOKYO",
     hours: "DAY → NIGHT",
     description: "A vertical view of Tokyo stretching far beyond the city center.",
-    image: "https://images.pexels.com/photos/12536680/pexels-photo-12536680.jpeg?cs=srgb&fm=jpg",
+    image: TOKYO_PHOTOS.skytree,
   },
   {
     number: "06",
@@ -147,7 +161,7 @@ const places = [
     area: "YAMANASHI, JAPAN",
     hours: "About 2 hr from Tokyo",
     description: "A lakeside escape with clear views of Mount Fuji and a scenic local railway.",
-    image: "https://images.pexels.com/photos/21759296/pexels-photo-21759296.jpeg?cs=srgb&dl=pexels-andrey-grushnikov-223358-21759296.jpg&fm=jpg",
+    image: TOKYO_PHOTOS.mtFuji,
     mapQuery: "Lake Kawaguchi, Yamanashi, Japan",
   },
 ];
@@ -178,8 +192,8 @@ const extendedJapaneseCopy = {
   "Yoyogi Park and the green spaces around Meiji create a completely different rhythm from the city center.": "よよぎこうえんとめいじじんぐうのもりには、まちなかとはちがうじかんがながれています。",
   "See Tokyo from above": "とうきょうをたかいところから",
   "Look across the skyline from Tokyo Skytree and watch the city change with the light.": "とうきょうすかいつりーから、ひかりとともにかわるまちをながめましょう。",
-  "See Tokyo Tower at twilight": "ゆうぐれのとうきょうたわー",
-  "Watch Minato shift from daylight to neon around one of Tokyo's most recognizable towers.": "とうきょうをだいひょうするたわーのまわりで、みなとのまちがねおんにかわっていきます。",
+  "See Tokyo Tower": "とうきょうたわーをみる",
+  "Look across Minato from one of Tokyo's most recognizable towers.": "とうきょうをだいひょうするたわーから、みなとのまちをながめましょう。",
   "OPENING HOURS": "えいぎょうじかん",
   "PLAN AROUND": "じかんをみて",
   "BUY WHAT": "ほしいものを",
@@ -212,7 +226,7 @@ const extendedJapaneseCopy = {
   "Tokyo Tower stands above Shiba Park, with sweeping views over the city.": "しばこうえんのそばにたつとうきょうたわーから、まちをみわたせます。",
   "A seaside town known for its Great Buddha, temples and relaxed coastal streets.": "だいぶつやおてら、のんびりしたうみべのまちでしられています。",
   "A lakeside escape with clear views of Mount Fuji and a scenic local railway.": "ふじさんのけしきとろーかるせんがたのしめる、みずうみのまちです。",
-  "Twelve scenes, from Shibuya after dark to Kamakura's coast and Mount Fuji.": "よるのしぶやから、かまくらのうみべ、ふじさんまで。12のけしき。",
+  "Twelve scenes, from Shibuya Crossing to Kamakura's coast and Mount Fuji.": "しぶやこうさてんから、かまくらのうみべ、ふじさんまで。12のけしき。",
   "KAMAKURA COAST": "かまくらのうみべ",
   "FUJI / LAKE KAWAGUCHI": "ふじさん / かわぐちこ",
   "Kamakura, Kanagawa": "かながわ、かまくら",
@@ -220,12 +234,13 @@ const extendedJapaneseCopy = {
   "SELECT A FRAME": "しゃしんをえらぶ",
   IMAGES: "まい",
   "OPEN / VIEW": "ひらく / みる",
-  "SHIBUYA AFTER DARK": "よるのしぶや",
-  "SENSO-JI AT NIGHT": "よるのせんそうじ",
+  "SHIBUYA CROSSING": "しぶやこうさてん",
+  "SENSO-JI / ASAKUSA": "せんそうじ / あさくさ",
   "MEIJI JINGU / SAKE BARRELS": "めいじじんぐう / さかだる",
   "DAIKANYAMA / T-SITE": "だいかんやま / てぃーさいと",
   "TOKYO TOWER": "とうきょうたわー",
-  "SHINJUKU NIGHTS": "よるのしんじゅく",
+  "SHINJUKU STREETS": "しんじゅくのまち",
+  "KABUKICHO / SHOPFRONT": "かぶきちょう / みせ",
   "TOKYO BY TRAIN": "でんしゃでめぐるとうきょう",
   "A TASTE OF TOKYO": "とうきょうのあじ",
   "CITY, THEN GREEN": "まちなかからみどりへ",
@@ -427,6 +442,21 @@ const japaneseUiOverrides = {
   "OPEN FULL MAP ↗": "路線図を大きく表示 ↗",
   "OPEN IN MAP": "地図で開く",
   "One city.": "ひとつの街。",
+  "A city of": "多彩な表情を持つ",
+  "many sides": "東京の街",
+  FIND: "見つける",
+  PLACES: "場所",
+  EXPERIENCE: "体験する",
+  GET: "知る",
+  AROUND: "巡る",
+  GO: "行こう",
+  FURTHER: "その先へ",
+  "TOKYO MOMENT": "東京のひととき",
+  "Next story": "次の場所へ",
+  "Explore Tokyo's neighborhoods, landmarks, gardens and the places that make every visit different.": "東京の街、名所、公園など、訪れるたびに新しい発見がある場所を巡りましょう。",
+  "Discover temples, shrines, local traditions and quieter corners alongside the city's bright streets.": "街のにぎわいだけでなく、寺社や伝統、静かな路地にも出会えます。",
+  "Use the Tokyo train guide to understand railway lines, stations, transfers and airport connections.": "東京の鉄道ガイドで、路線や駅、乗り換え、空港アクセスを確認できます。",
+  "Plan a day beyond the city, from the lakeside views of Kawaguchiko to nearby coastal escapes.": "河口湖の景色や海辺の街など、東京から足を延ばす日帰り旅行を計画できます。",
   "Open Tokyo railway map": "東京の鉄道路線図を開く",
   "Open the Tokyo soundtrack player": "東京の音楽プレーヤーを開く",
   "Open wanna feel tokyo? music player": "音楽プレーヤーを開く",
@@ -1023,18 +1053,18 @@ function useCopy() {
 }
 
 const gallery = [
-  { number: "01 / 12", title: "SHIBUYA AFTER DARK", location: "Shibuya Crossing", category: "NIGHT", fit: "contain", image: "https://images.pexels.com/photos/31001134/pexels-photo-31001134.jpeg?cs=srgb&fm=jpg" },
-  { number: "02 / 12", title: "SENSO-JI AT NIGHT", location: "Asakusa", category: "CULTURE", fit: "contain", image: "https://images.pexels.com/photos/14703207/pexels-photo-14703207.jpeg?cs=srgb&fm=jpg" },
-  { number: "03 / 12", title: "MEIJI JINGU / SAKE BARRELS", location: "Meiji Jingu", category: "CULTURE", fit: "contain", image: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Meiji_Jingu_Shrine._Saki_Barrels._%2827915377617%29.jpg" },
-  { number: "04 / 12", title: "TOKYO SKYTREE", location: "Sumida", category: "CITY", fit: "contain", image: "https://images.pexels.com/photos/12536680/pexels-photo-12536680.jpeg?cs=srgb&fm=jpg" },
+  { number: "01 / 12", title: "SHIBUYA CROSSING", location: "Shibuya Crossing", category: "CITY", fit: "contain", image: TOKYO_PHOTOS.shibuya },
+  { number: "02 / 12", title: "SENSO-JI / ASAKUSA", location: "Asakusa", category: "CULTURE", fit: "contain", image: TOKYO_PHOTOS.sensoJi },
+  { number: "03 / 12", title: "MEIJI JINGU / SAKE BARRELS", location: "Meiji Jingu", category: "CULTURE", fit: "contain", image: MEIJI_JINGU_IMAGE },
+  { number: "04 / 12", title: "TOKYO SKYTREE", location: "Sumida", category: "CITY", fit: "contain", image: TOKYO_PHOTOS.skytree },
   { number: "05 / 12", title: "DAIKANYAMA / T-SITE", location: "Daikanyama", category: "DESIGN", fit: "contain", image: "https://images.pexels.com/photos/29241321/pexels-photo-29241321.jpeg?cs=srgb&fm=jpg" },
   { number: "06 / 12", title: "TOKYO TOWER", location: "Minato", category: "CITY", fit: "contain", image: "https://images.pexels.com/photos/19035824/pexels-photo-19035824.jpeg?cs=srgb&fm=jpg" },
-  { number: "07 / 12", title: "SHINJUKU NIGHTS", location: "Shinjuku", category: "NIGHT", fit: "contain", image: "https://images.pexels.com/photos/35970334/pexels-photo-35970334.jpeg?cs=srgb&fm=jpg" },
+  { number: "07 / 12", title: "SHINJUKU STREETS", location: "Shinjuku", category: "CITY", fit: "contain", image: "https://images.pexels.com/photos/35970334/pexels-photo-35970334.jpeg?cs=srgb&fm=jpg" },
   { number: "08 / 12", title: "TOKYO BY TRAIN", location: "Tokyo rail network", category: "RAIL", fit: "contain", image: "https://images.pexels.com/photos/31385056/pexels-photo-31385056.jpeg?cs=srgb&fm=jpg" },
   { number: "09 / 12", title: "A TASTE OF TOKYO", location: "Tokyo", category: "FOOD", fit: "contain", image: "https://images.pexels.com/photos/29502503/pexels-photo-29502503.jpeg?cs=srgb&fm=jpg" },
   { number: "10 / 12", title: "CITY, THEN GREEN", location: "Yoyogi / Shibuya", category: "NATURE", fit: "contain", image: "https://images.pexels.com/photos/31298878/pexels-photo-31298878.jpeg?cs=srgb&fm=jpg" },
   { number: "11 / 12", title: "KAMAKURA COAST", location: "Kamakura, Kanagawa", category: "NATURE", fit: "contain", image: "https://images.unsplash.com/photo-1706516510664-a8d1e7577eeb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8a2FtYWt1cmElMjB0cmFpbnxlbnwwfHwwfHx8MA%3D%3D" },
-  { number: "12 / 12", title: "FUJI / LAKE KAWAGUCHI", location: "Lake Kawaguchi, Yamanashi", category: "NATURE", fit: "contain", image: "https://images.pexels.com/photos/21759296/pexels-photo-21759296.jpeg?cs=srgb&dl=pexels-andrey-grushnikov-223358-21759296.jpg&fm=jpg" },
+  { number: "12 / 12", title: "FUJI / LAKE KAWAGUCHI", location: "Lake Kawaguchi, Yamanashi", category: "NATURE", fit: "contain", image: TOKYO_PHOTOS.mtFuji },
 ];
 
 const wayfindingLocations = [
@@ -1047,15 +1077,15 @@ const wayfindingLocations = [
 
 const homepagePhotoRows = [
   [
-    { src: "https://images.pexels.com/photos/35827257/pexels-photo-35827257.jpeg?cs=srgb&fm=jpg", alt: "Shibuya crossing and buildings at night", label: "SHIBUYA / NIGHT" },
+    { src: TOKYO_PHOTOS.shibuya, alt: "Shibuya crossing and buildings at night", label: "SHIBUYA / NIGHT" },
     { src: "https://images.pexels.com/photos/37672825/pexels-photo-37672825.jpeg?cs=srgb&fm=jpg", alt: "Aerial night view of Shibuya Crossing", label: "SHIBUYA / CROSSING" },
     { src: "https://c0.wallpaperflare.com/preview/419/330/371/odaiba-japan-tokyo-rainbow-bridge.jpg", alt: "Odaiba waterfront and Rainbow Bridge in Tokyo", label: "ODAIBA / RAINBOW BRIDGE" },
     { src: "https://images.pexels.com/photos/31298878/pexels-photo-31298878.jpeg?cs=srgb&fm=jpg", alt: "Aerial view across Tokyo", label: "SHIBUYA / FROM ABOVE" },
-    { src: "https://images.pexels.com/photos/14703207/pexels-photo-14703207.jpeg?cs=srgb&fm=jpg", alt: "Senso-ji temple in Asakusa", label: "ASAKUSA / CULTURE" },
+    { src: TOKYO_PHOTOS.sensoJi, alt: "Senso-ji temple in Asakusa", label: "ASAKUSA / CULTURE" },
   ],
   [
-    { src: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0", alt: "Shinjuku streets illuminated at night in Tokyo", label: "SHINJUKU / AFTER DARK" },
-    { src: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Meiji_Jingu_Shrine._Saki_Barrels._%2827915377617%29.jpg", alt: "Sake barrels at Meiji Jingu", label: "MEIJI JINGU / FOREST" },
+    { src: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0", alt: "Shinjuku streets in Tokyo", label: "SHINJUKU / CITY STREETS" },
+    { src: MEIJI_JINGU_IMAGE, alt: "Sake barrels at Meiji Jingu", label: "MEIJI JINGU / FOREST" },
     { src: "https://images.pexels.com/photos/19035824/pexels-photo-19035824.jpeg?cs=srgb&fm=jpg", alt: "Tokyo Tower at twilight", label: "MINATO / TWILIGHT" },
     { src: "https://images.pexels.com/photos/29502503/pexels-photo-29502503.jpeg?cs=srgb&fm=jpg", alt: "Sushi platter at a Tokyo restaurant", label: "TOKYO / FOOD" },
     { src: "https://images.pexels.com/photos/31385056/pexels-photo-31385056.jpeg?cs=srgb&fm=jpg", alt: "Train platform in Tokyo", label: "TOKYO / BY RAIL" },
@@ -1070,18 +1100,17 @@ function ScrollToTop() {
   return null;
 }
 
-function Header({ onMenu, onPlay, path, menuOpen }) {
+function Header({ onMenu, onPlay, path, menuOpen, navVisible }) {
   const t = useCopy();
   const mobileLinks = [
     { href: "/", label: "HOME", Icon: House },
     { href: "/things-to-do", label: "THINGS TO DO", Icon: MapPin },
     { href: "/train", label: "TRAIN", Icon: TrainFront },
-    { href: "/gallery", label: "GALLERY", Icon: Images },
     { href: "/faq", label: "FAQ", Icon: CircleHelp },
   ];
 
   return (
-    <header className={`site-header${menuOpen ? " is-menu-open" : ""}`}>
+    <header className={`site-header${navVisible ? " is-visible" : ""}${menuOpen ? " is-menu-open" : ""}`}>
       <a className="brand" href="/">
         {t("TOKYO")}
       </a>
@@ -1090,7 +1119,6 @@ function Header({ onMenu, onPlay, path, menuOpen }) {
         <a href="/">{t("HOME")}</a>
         <a href="/things-to-do">{t("THINGS TO DO")}</a>
         <a href="/train">{t("TRAIN")}</a>
-        <a href="/gallery">{t("GALLERY")}</a>
         <a href="/faq">{t("FAQ")}</a>
         <a href="/reach-out">{t("REACH OUT")}</a>
         <a href="/settings">{t("SETTINGS")}</a>
@@ -1156,10 +1184,6 @@ function MobileMenu({ open, close, path }) {
 
         <a onClick={close} href="/train">
           {t("TRAIN")}
-        </a>
-
-        <a onClick={close} href="/gallery">
-          {t("GALLERY")}
         </a>
 
         <a onClick={close} href="/faq">{t("FAQ")}</a>
@@ -1233,6 +1257,64 @@ function TokyoPhotoReel() {
         <ScrollVelocityRow images={homepagePhotoRows[0]} speed={88} direction={1} />
         <ScrollVelocityRow images={homepagePhotoRows[1]} speed={102} direction={-1} />
       </ScrollVelocityContainer>
+    </section>
+  );
+}
+
+function StickyTokyoGallery() {
+  const t = useCopy();
+  const leftPhotos = gallery.slice(0, 4);
+  const centerPhotos = gallery.slice(4, 7);
+  const rightPhotos = [
+    ...gallery.slice(7, 10),
+    {
+      number: "11 / 12",
+      title: "KABUKICHO / SHOPFRONT",
+      location: "Kabukicho, Shinjuku",
+      image: "/images/tokyo/kabukicho-shopfront.png",
+    },
+  ];
+
+  const renderPhoto = (photo) => (
+    <figure className="sticky-tokyo-photo" key={photo.number}>
+      <OptimizedImage
+        src={photo.image}
+        alt={`${t(photo.title)} — ${t(photo.location)}`}
+        loading="lazy"
+        decoding="async"
+        sizes="(max-width: 700px) 88vw, 29vw"
+      />
+      {photo.credit && (
+        <a
+          className="sticky-tokyo-photo-credit"
+          href={photo.creditUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Photo by Basile Morin, licensed under Creative Commons Attribution-ShareAlike 4.0"
+        >
+          {photo.credit}
+        </a>
+      )}
+    </figure>
+  );
+
+  return (
+    <section className="sticky-tokyo-gallery" aria-label={t("Tokyo photography")}>
+      <div className="sticky-tokyo-gallery-grid">
+        <div className="sticky-tokyo-photo-column">
+          {leftPhotos.map(renderPhoto)}
+        </div>
+        <div className="sticky-tokyo-center-column">
+          <div className="sticky-tokyo-center">
+            <div className="sticky-tokyo-feature-photos">
+              {centerPhotos.map(renderPhoto)}
+            </div>
+          </div>
+        </div>
+        <div className="sticky-tokyo-photo-column">
+          {rightPhotos.map(renderPhoto)}
+        </div>
+      </div>
     </section>
   );
 }
@@ -1455,12 +1537,12 @@ function RailwayMapModal({ onClose }) {
 function Home({ onPlay, musicActive }) {
   const t = useCopy();
   const [railMapOpen, setRailMapOpen] = useState(false);
-  const placesTrack = useRef(null);
-  const scrollPlaces = (direction) => {
-    const track = placesTrack.current;
-    if (!track) return;
-    track.scrollBy({ left: direction * Math.max(track.clientWidth * 0.78, 300), behavior: "smooth" });
-  };
+  const showcaseSections = DEFAULT_SHOWCASE_SECTIONS.map((section) => ({
+    ...section,
+    labelTop: t(section.labelTop),
+    labelBottom: t(section.labelBottom),
+    description: t(section.description),
+  }));
 
   return (
     <>
@@ -1468,51 +1550,36 @@ function Home({ onPlay, musicActive }) {
         className="home-sakura-poster"
         height="280vh"
         title={t("TOKYO")}
-        keywords={["Tokyo neighborhoods", "Street life", "Late trains"].map((label) => ({ label: t(label) }))}
+        releaseWords={[t("WELCOME TO"), t("TOKYO")]}
+        scrollCue={t("SCROLL TO RELEASE")}
+        keywords={["Tokyo neighborhoods"].map((label) => ({ label: t(label) }))}
         headline={t("A City of Many Sides | いろんなまちが、ひとつに。")}
         body={t("From the first train to the last glow of neon, Tokyo changes block by block. Take a crossing, a quiet garden, a narrow lane. The best route is the one that lets you wander.")}
         subheadline={t("Find your own pace in Tokyo.")}
-        footerLeft={t("TOKYO, JAPAN")}
-        footerCenter={t("CITY GUIDE / 01")}
-        footerRight={t("35°39′N / 139°42′E")}
+        footerLeft=""
+        footerCenter=""
+        footerRight=""
         socialHandle=""
         sceneAlt={t("Soft bokeh cherry blossoms background")}
         foregroundAlt={t("Cherry blossom branch in the foreground")}
       />
 
       <main>
-        <section className="intro-section">
+        <StickyTokyoGallery />
 
-          <div className="intro-copy">
-            <p className="giant-copy">
-              {t("Tokyo is not one city.")}
-              <br />
-              <span>{t("It is thousands of them.")}</span>
-            </p>
-
-            <p className="intro-small">
-              {t("A visual journey through the neighborhoods, streets, temples, food and quiet corners that make Tokyo impossible to experience in just one way.")}
-            </p>
-          </div>
-        </section>
-
-        <TokyoPhotoReel />
-
-        <section className="places-section" id="places">
-          <div className="section-heading">
-            <span className="section-index">{t(`${String(places.length).padStart(2, "0")} PLACES`)}</span>
-          </div>
-          <div className="destinations-toolbar">
-            <span>{t("TOKYO / PLACE GUIDE")}</span>
-            <div className="destinations-controls">
-              <button type="button" onClick={() => scrollPlaces(-1)} aria-label={t("Previous destinations")}>←</button>
-              <button type="button" onClick={() => scrollPlaces(1)} aria-label={t("Next destinations")}>→</button>
-            </div>
-          </div>
-          <div className="destinations-track" ref={placesTrack}>
-            {places.map((place, index) => <Place key={place.name} place={place} index={index} />)}
-          </div>
-        </section>
+        <EditorialColumnShowcase
+          className="home-editorial-showcase"
+          brandName={t("TOKYO / BEYOND THE CITY")}
+          taglineTop={t("A city of")}
+          taglineBottom={t("many sides")}
+          headlineTop={t("FIND YOUR")}
+          headlineBottom={t("TOKYO MOMENT")}
+          ctaLabel={t("EXPLORE TOKYO")}
+          scrollHintLabel={t("Next story")}
+          sections={showcaseSections}
+          theme="dark"
+          showCustomCursor={false}
+        />
 
         <section className="map-section" id="find-your-way">
           <div className="map-copy">
@@ -2516,28 +2583,207 @@ function ThingsToDo() {
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, []);
+  const sushiDishes = [
+    {
+      id: "salmon-nigiri",
+      name: t("Salmon nigiri"),
+      description: t("Two slices of fresh salmon over seasoned rice, with pickled ginger."),
+      whereToFind: [
+        { name: t("Uobei Shibuya Dogenzaka"), area: t("Shibuya") },
+        { name: t("Genki Sushi Shibuya"), area: t("Shibuya") },
+      ],
+      details: [t("2 pieces"), t("Fish"), t("Chef's pick")],
+      image: "https://cdn.21st.dev/assets/mirror/e2/e2e31360457e8c31fe830c89bb3e618ef982a6a04ba3f988b074abefad47ab4d.webp",
+    },
+    {
+      id: "tuna-nigiri",
+      name: t("Tuna nigiri"),
+      description: t("Lean red tuna over warm rice on a black lacquer plate."),
+      whereToFind: [
+        { name: t("Sushiro Shinjuku"), area: t("Shinjuku") },
+        { name: t("Uobei Shibuya Dogenzaka"), area: t("Shibuya") },
+      ],
+      details: [t("2 pieces"), t("Fish")],
+      image: "https://cdn.21st.dev/assets/mirror/dc/dc231956590214c669df43d2a95134c610bc01c4c8d5d245393fd48febc7b85d.webp",
+    },
+    {
+      id: "ebi-nigiri",
+      name: t("Ebi nigiri"),
+      description: t("Butterflied poached shrimp over rice, tail left on."),
+      whereToFind: [
+        { name: t("Genki Sushi Shibuya"), area: t("Shibuya") },
+        { name: t("Kura Sushi Asakusa ROX"), area: t("Asakusa") },
+      ],
+      details: [t("2 pieces"), t("Shellfish")],
+      image: "https://cdn.21st.dev/assets/mirror/ed/ed19038aa3d0ffb2b16e8daa4b21968e16038e1638446a55c90551e1e16b6b9f.webp",
+    },
+    {
+      id: "california-roll",
+      name: t("California roll"),
+      description: t("Crab, avocado and cucumber, rolled inside out in orange tobiko."),
+      whereToFind: [
+        { name: t("Genki Sushi Shibuya"), area: t("Shibuya") },
+        { name: t("Uobei Shibuya Dogenzaka"), area: t("Shibuya") },
+      ],
+      details: [t("4 pieces"), t("Shellfish"), t("Fish roe")],
+      image: "https://cdn.21st.dev/assets/mirror/7a/7a57f85603a9a61497066e45bf6fbfb10dbf7b9369f83469221eb0e9ee9fd899.webp",
+    },
+    {
+      id: "dragon-roll",
+      name: t("Dragon roll"),
+      description: t("Shrimp tempura roll draped in avocado, finished with eel sauce."),
+      whereToFind: [
+        { name: t("Uobei Shibuya Dogenzaka"), area: t("Shibuya") },
+        { name: t("Kura Sushi Asakusa ROX"), area: t("Asakusa") },
+      ],
+      details: [t("4 pieces"), t("Shellfish"), t("Wheat"), t("Chef's pick")],
+      image: "https://cdn.21st.dev/assets/mirror/81/816eddcbedeb62d59f7102783e13afd81ce1207e8180a9a83cde396a2d95f5f7.webp",
+    },
+    {
+      id: "tamago",
+      name: t("Tamago nigiri"),
+      description: t("Sweet rolled omelette tied to rice with a band of nori."),
+      whereToFind: [
+        { name: t("Kura Sushi Asakusa ROX"), area: t("Asakusa") },
+        { name: t("Sushiro Shinjuku"), area: t("Shinjuku") },
+      ],
+      details: [t("2 pieces"), t("Egg")],
+      image: "https://cdn.21st.dev/assets/mirror/2f/2fb834a44e170a6b2919da6441a7d8239b68a5f96782a3d032a031f78b96adb4.webp",
+    },
+    {
+      id: "edamame",
+      name: t("Salted edamame"),
+      description: t("A small bowl of steamed soybean pods with flaky sea salt."),
+      whereToFind: [
+        { name: t("Uobei Shibuya Dogenzaka"), area: t("Shibuya") },
+        { name: t("Sushiro Shinjuku"), area: t("Shinjuku") },
+      ],
+      details: [t("1 bowl"), t("Soy"), t("Vegan")],
+      image: "https://cdn.21st.dev/assets/mirror/12/1251847fad8f7d9288ff7f91954c54db0ef314f53dde2245bfc39497ee16fb42.webp",
+    },
+    {
+      id: "mochi",
+      name: t("Mochi ice cream"),
+      description: t("Matcha and strawberry mochi ice cream, one of each."),
+      whereToFind: [
+        { name: t("Kura Sushi Asakusa ROX"), area: t("Asakusa") },
+        { name: t("Sushiro Shinjuku"), area: t("Shinjuku") },
+      ],
+      details: [t("2 pieces"), t("Milk"), t("Dessert")],
+      image: "https://cdn.21st.dev/assets/mirror/5c/5cbcce544cf25127b238252e69d6ea879115e85ae61b9a47231ebeb0719c51b5.webp",
+    },
+  ];
+  const placeSlides = [
+    {
+      src: TOKYO_PHOTOS.mtFuji,
+      title: "Mt. Fuji",
+      location: "Kawaguchiko, Yamanashi",
+      caption: "Take in an unforgettable view of Fuji from the lakeside town of Kawaguchiko.",
+      address: "Lake Kawaguchi, Fujikawaguchiko, Yamanashi, Japan",
+      tags: ["MT. FUJI", "富士山", "DAY TRIP"],
+    },
+    {
+      src: "/images/tokyo/odaiba-rainbow-bridge.png",
+      title: "Odaiba",
+      location: "Minato, Tokyo",
+      caption: "Walk the waterfront for open bay views and the Rainbow Bridge.",
+      address: "Odaiba Seaside Park, 1-4-1 Daiba, Minato City, Tokyo, Japan",
+      tags: ["WATERFRONT", "お台場", "SUNSET"],
+    },
+    {
+      src: TOKYO_PHOTOS.skytree,
+      title: "Tokyo Skytree",
+      location: "Sumida, Tokyo",
+      caption: "See the city from above at one of Tokyo's most recognizable landmarks.",
+      address: "Tokyo Skytree, 1-1-2 Oshiage, Sumida City, Tokyo, Japan",
+      tags: ["LANDMARK", "スカイツリー", "DAY → NIGHT"],
+    },
+    {
+      src: "/images/tokyo/shinjuku-gyoen.png",
+      title: "Shinjuku Gyoen",
+      location: "Shinjuku, Tokyo",
+      caption: "Find a quiet break among gardens, lawns and seasonal blossoms.",
+      address: "Shinjuku Gyoen National Garden, 11 Naitocho, Shinjuku City, Tokyo, Japan",
+      tags: ["GARDEN", "新宿御苑", "SEASONAL"],
+    },
+    {
+      src: TOKYO_PHOTOS.shibuya,
+      title: "Shibuya Crossing",
+      location: "Shibuya, Tokyo",
+      caption: "Join the crowds at the famous crossing, surrounded by the bright city.",
+      address: "Shibuya Scramble Crossing, 2-2-1 Dogenzaka, Shibuya City, Tokyo, Japan",
+      tags: ["CITY LIFE", "渋谷", "FAMOUS CROSSING"],
+    },
+    {
+      src: TOKYO_PHOTOS.sensoJi,
+      title: "Senso-ji",
+      location: "Asakusa, Tokyo",
+      caption: "Explore Tokyo's oldest temple and the lively streets around Kaminarimon.",
+      address: "Senso-ji, 2-3-1 Asakusa, Taito City, Tokyo, Japan",
+      tags: ["TRADITION", "浅草", "TEMPLE DISTRICT"],
+    },
+  ].map((slide) => ({
+    ...slide,
+    alt: `${t(slide.title)} — ${t(slide.location)}`,
+    title: t(slide.title),
+    caption: t(slide.caption),
+    location: t(slide.location),
+    tags: slide.tags.map(t),
+  }));
+  const photoGuideDetails = [
+    { details: "Explore Kabukicho's lively entertainment district in Shinjuku.", address: "Kabukicho, Shinjuku City, Tokyo, Japan" },
+    { details: "Tokyo's oldest temple, approached through the lantern gate at Kaminarimon.", address: "Senso-ji, 2-3-1 Asakusa, Taito City, Tokyo 111-0032, Japan" },
+    { details: "A quiet forest shrine known for its towering torii and sake barrels.", address: "Meiji Jingu, 1-1 Yoyogikamizonocho, Shibuya City, Tokyo 151-8557, Japan" },
+    { details: "A 634-metre landmark with expansive views across the city.", address: "Tokyo Skytree, 1-1-2 Oshiage, Sumida City, Tokyo 131-0045, Japan" },
+    { details: "A relaxed design district centered around an acclaimed bookstore and cafes.", address: "Daikanyama T-Site, 17-5 Sarugakucho, Shibuya City, Tokyo 150-0033, Japan" },
+    { details: "Tokyo's iconic red-and-white tower, with observatories above the city.", address: "Tokyo Tower, 4-2-8 Shibakoen, Minato City, Tokyo 105-0011, Japan" },
+    { details: "Explore shopping streets and food spots around Shinjuku Station's east exit.", address: "Shinjuku Station East Exit, 3-38-1 Shinjuku, Shinjuku City, Tokyo 160-0022, Japan" },
+    { details: "A glimpse of the rail network that keeps Tokyo moving around the clock.", address: "Tokyo Station, 1-9-1 Marunouchi, Chiyoda City, Tokyo 100-0005, Japan" },
+  ];
+  const photos = gallery.slice(0, 8).map((photo, index) => {
+    const isKabukichoReplacement = index === 0;
+    const title = isKabukichoReplacement ? "KABUKICHO / SHOPFRONT" : photo.title;
+    const location = isKabukichoReplacement ? "Kabukicho, Shinjuku" : photo.location;
+    return {
+      src: isKabukichoReplacement ? "/images/tokyo/kabukicho-shopfront.png" : photo.image,
+      alt: `${t(title)} — ${t(location)}`,
+      title: t(title),
+      location: t(location),
+      details: t(photoGuideDetails[index].details),
+      address: photoGuideDetails[index].address,
+    };
+  });
 
   return (
     <>
-      <main className="activities-page activities-page--simple">
-        <section className="things-simple-hero">
-          <OptimizedImage
-            src="https://wallpaperaccess.com/full/259516.jpg"
-            alt="Tokyo city view"
-            priority
-            sizes="100vw"
-          />
-          <div className="things-simple-hero__shade" />
-          <div className="things-simple-hero__copy">
-            <span className="section-label">{t("TOKYO / EXPERIENCES")}</span>
-            <h1>{t("THINGS TO DO")}</h1>
-            <p>{t("Find your own way through Tokyo.")}</p>
-          </div>
-        </section>
-        <PlacesToGoSection />
-        <ShoppingGuideSection />
-        <FoodBentoSection />
-        <DayTripsSection />
+      <main className="things-to-do-gallery-page">
+        <TokyoSplitGallery
+          photos={photos}
+          scrollLabel={t("SCROLL TO EXPLORE")}
+          beforeTitle={t("Discover Tokyo")}
+          beforeAccent={t("in motion.")}
+          beforeCopy={t("Scroll to gather a city of endless directions into one frame.")}
+          afterTitle={t("Choose your next")}
+          afterAccent={t("Tokyo moment.")}
+          afterCopy={t("Tap any photo to open it and find your next place to explore.")}
+        />
+        <OrbitSlider slides={placeSlides} interval={6} />
+        <SushiConveyorMenu
+          id="food"
+          items={sushiDishes}
+          heading={t("FOOD TO TRY IN TOKYO")}
+          description={t("Browse nigiri, sushi rolls and more. Tap a plate to find Tokyo spots and get directions.")}
+          autoplay
+          interval={4200}
+          labels={{
+            close: t("Close"),
+            previous: t("Previous plate"),
+            next: t("Next plate"),
+            pause: t("Pause belt"),
+            whereToFind: t("WHERE TO FIND IT"),
+            openMap: t("OPEN IN MAP"),
+          }}
+        />
       </main>
 
       <Footer />
@@ -3156,29 +3402,18 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-brand-mark" aria-hidden="true">T</div>
       <p className="footer-kicker">{t("TOKYO / BEYOND THE CITY")}</p>
-      <div className="footer-link-groups">
-        <nav aria-label={t("Places to explore")}>
-          <h2>{t("EXPLORE TOKYO")}</h2>
-          <a href="/things-to-do#places-to-go">{t("WHERE TO GO")}</a>
-          <a href="/things-to-do#food">{t("FOOD")}</a>
-          <a href="/things-to-do#shopping">{t("SHOPPING")}</a>
-          <a href="/things-to-do#day-trips">{t("DAY TRIPS")}</a>
-        </nav>
-        <nav aria-label={t("Travel guides")}>
-          <h2>{t("TRAVEL GUIDES")}</h2>
-          <a href="/train">{t("TRAIN GUIDE")}</a>
-          <a href="/faq">{t("FAQ")}</a>
-          <a href="/#find-your-way">{t("FIND YOUR WAY")}</a>
-        </nav>
-        <nav aria-label={t("More from Tokyo")}>
-          <h2>{t("MORE")}</h2>
-          <a href="/">{t("HOME")}</a>
-          <a href="/gallery">{t("GALLERY")}</a>
-          <a href="/reach-out">{t("REACH OUT")}</a>
-          <a href="/settings">{t("SETTINGS")}</a>
-        </nav>
+      <nav className="footer-nav" aria-label={t("Footer navigation")}>
+        <a href="/">{t("HOME")}</a>
+        <a href="/things-to-do#tokyo-photo-experience">{t("THINGS TO DO")}</a>
+        <a href="/train">{t("TRAIN GUIDE")}</a>
+        <a href="/faq">{t("FAQ")}</a>
+        <a href="/reach-out">{t("REACH OUT")}</a>
+      </nav>
+      <div className="footer-socials" aria-label={t("Social media")}>
+        <span aria-label="Instagram">◎</span>
+        <span aria-label="Facebook">f</span>
+        <span aria-label="YouTube">▶</span>
       </div>
-      <div className="footer-rule" aria-hidden="true" />
       <div className="footer-bottom">
         <span>{t("© 2026 TOKYO — BEYOND THE CITY")}</span>
         <span>35°39′N / 139°42′E</span>
@@ -3189,6 +3424,7 @@ function Footer() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navVisible, setNavVisible] = useState(false);
   useEffect(() => {
     document.documentElement.removeAttribute("data-theme");
     localStorage.removeItem("tokyo-theme");
@@ -3206,6 +3442,30 @@ function App() {
     return savedLanguage === "ja" || savedLanguage === "hiragana";
   });
   const appCopy = (text) => japanese ? getJapaneseCopy(text) : text;
+
+  useEffect(() => {
+    const updateScrollState = () => {
+      const heroTrack = document.querySelector(".home-sakura-poster");
+      if (!heroTrack) {
+        setNavVisible(true);
+        return;
+      }
+
+      const heroEnd = heroTrack.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      setNavVisible(window.scrollY >= heroEnd + 24);
+    };
+    const resizeObserver = new ResizeObserver(updateScrollState);
+    resizeObserver.observe(document.documentElement);
+    resizeObserver.observe(document.body);
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState);
+    updateScrollState();
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
+  }, [path]);
 
   useEffect(() => {
     localStorage.setItem("tokyo-language", japanese ? "ja" : "en");
@@ -3249,7 +3509,7 @@ function App() {
       <div className={`route-wipe ${transitioning ? "is-active" : ""}`} aria-hidden={!transitioning}>
         {transitioning && <FlowerLoader />}
       </div>
-      <Header onMenu={() => setMenuOpen((open) => !open)} onPlay={openMusicPlayer} path={path} menuOpen={menuOpen} />
+      <Header onMenu={() => setMenuOpen((open) => !open)} onPlay={openMusicPlayer} path={path} menuOpen={menuOpen} navVisible={navVisible} />
       <MobileMenu open={menuOpen} close={() => setMenuOpen(false)} path={path} />
       <div className="route-stage" key={path}>
         <Routes path={path} onPlay={openMusicPlayer} musicActive={musicActive} japanese={japanese} onSelectLanguage={setJapanese} />

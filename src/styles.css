@@ -1741,6 +1741,7 @@ h1,h2,h3,h4,.hero-title,.scroll-gallery__title,.gallery-page-title,
   font-family:'Space Grotesk',sans-serif!important;
 }
 
-body,body *:not(svg):not(path){
+/* Keep the site-wide type choice ahead of component-level font overrides. */
+html :is(*,#century-gothic-site-font):not(svg):not(path){
   font-family:'Century Gothic',CenturyGothic,Arial,sans-serif!important;
 }

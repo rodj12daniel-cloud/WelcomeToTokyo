@@ -336,6 +336,8 @@
 .sakura-poster-release-title > span:last-child {
   justify-self: end;
   text-align: right;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 600;
 }
 
 .sakura-poster-scroll-cue {

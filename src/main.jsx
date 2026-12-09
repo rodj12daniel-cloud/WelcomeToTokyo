@@ -1551,6 +1551,7 @@ function Home({ onPlay, musicActive }) {
         height="280vh"
         title={t("TOKYO")}
         releaseWords={[t("WELCOME TO"), t("TOKYO")]}
+        releaseWordImage="/images/tokyo-script-wordmark.png"
         scrollCue={t("SCROLL TO RELEASE")}
         keywords={["Tokyo neighborhoods"].map((label) => ({ label: t(label) }))}
         headline={t("A City of Many Sides | いろんなまちが、ひとつに。")}

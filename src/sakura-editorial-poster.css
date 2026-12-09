@@ -340,6 +340,13 @@
   font-weight: 600;
 }
 
+.sakura-poster-release-wordmark {
+  display: block;
+  width: clamp(150px, 17vw, 230px);
+  max-width: 100%;
+  height: auto;
+}
+
 .sakura-poster-scroll-cue {
   position: absolute;
   z-index: 6;
@@ -375,6 +382,10 @@
   .sakura-poster-release-title {
     padding-inline: 18px;
     font-size: clamp(18px, 6.2vw, 30px);
+  }
+
+  .sakura-poster-release-wordmark {
+    width: clamp(100px, 28vw, 140px);
   }
 
   .sakura-poster-scroll-cue {

@@ -131,6 +131,7 @@ export default function SakuraEditorialPoster({
   foregroundSrc = DEFAULT_FOREGROUND,
   foregroundAlt = "Cherry blossom branch in the foreground",
   releaseWords,
+  releaseWordImage,
   scrollCue = "SCROLL TO RELEASE",
   height = "280vh",
   forceProgress,
@@ -223,7 +224,9 @@ export default function SakuraEditorialPoster({
                   style={{ opacity: clamp01(revealProgress / 0.62) }}
                 >
                   <span aria-hidden="true" style={{ transform: `translate3d(${-revealProgress * 3}vw, 0, 0)` }}>{releaseWords[0]}</span>
-                  <span aria-hidden="true" style={{ transform: `translate3d(${revealProgress * 3}vw, 0, 0)` }}>{releaseWords[1]}</span>
+                  <span aria-hidden="true" style={{ transform: `translate3d(${revealProgress * 3}vw, 0, 0)` }}>
+                    {releaseWordImage ? <img className="sakura-poster-release-wordmark" src={releaseWordImage} alt="" draggable="false" /> : releaseWords[1]}
+                  </span>
                 </h1>
                 <div className="sakura-poster-scroll-cue" aria-hidden="true" style={{ opacity: 1 - clamp01(revealProgress / 0.82) }}>
                   <span>{scrollCue}</span>

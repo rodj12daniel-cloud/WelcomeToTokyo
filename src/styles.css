@@ -1740,3 +1740,7 @@ h1,h2,h3,h4,.hero-title,.scroll-gallery__title,.gallery-page-title,
 .orbit-slider-title,.orbit-slider-title *{
   font-family:'Space Grotesk',sans-serif!important;
 }
+
+body,body *:not(svg):not(path){
+  font-family:'Century Gothic',CenturyGothic,Arial,sans-serif!important;
+}

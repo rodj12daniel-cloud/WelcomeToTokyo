@@ -220,7 +220,7 @@ export default function SakuraEditorialPoster({
                 <h1
                   className="sakura-poster-release-title"
                   aria-label={`${releaseWords[0]} ${releaseWords[1]}`}
-                  style={{ opacity: 1 - clamp01(revealProgress / 0.82) }}
+                  style={{ opacity: clamp01(revealProgress / 0.62) }}
                 >
                   <span aria-hidden="true" style={{ transform: `translate3d(${-revealProgress * 3}vw, 0, 0)` }}>{releaseWords[0]}</span>
                   <span aria-hidden="true" style={{ transform: `translate3d(${revealProgress * 3}vw, 0, 0)` }}>{releaseWords[1]}</span>

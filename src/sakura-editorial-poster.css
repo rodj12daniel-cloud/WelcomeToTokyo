@@ -331,14 +331,14 @@
 .sakura-poster-release-title > span:first-child {
   justify-self: start;
   text-align: left;
-  font-size: 0.78em;
+  font-size: 0.62em;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
 }
 
 .sakura-poster-release-title > span:last-child {
   justify-self: start;
-  margin-left: clamp(90px, 8vw, 128px);
+  margin-left: clamp(160px, 18vw, 260px);
   text-align: right;
   font-family: "Shippori Mincho", serif;
   font-weight: 600;

@@ -223,7 +223,7 @@ export default function SakuraEditorialPoster({
                   aria-label={`${releaseWords[0]} ${releaseWords[1]}`}
                   style={{ opacity: clamp01(revealProgress / 0.62) }}
                 >
-                  <span aria-hidden="true" style={{ transform: `translate3d(${-revealProgress * 3}vw, 0, 0)` }}>{releaseWords[0]}</span>
+                  <span aria-hidden="true" style={{ transform: `translate3d(${-revealProgress * 3}vw, 0, 0)` }}>{releaseWords[0].toLowerCase()}</span>
                   <span aria-hidden="true" style={{ transform: `translate3d(${revealProgress * 1}vw, 0, 0)` }}>
                     {releaseWordImage ? <img className="sakura-poster-release-wordmark" src={releaseWordImage} alt="" draggable="false" /> : releaseWords[1]}
                   </span>

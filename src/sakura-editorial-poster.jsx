@@ -130,6 +130,8 @@ export default function SakuraEditorialPoster({
   sceneAlt = "Soft bokeh cherry blossoms background",
   foregroundSrc = DEFAULT_FOREGROUND,
   foregroundAlt = "Cherry blossom branch in the foreground",
+  releaseWords,
+  scrollCue = "SCROLL TO RELEASE",
   height = "280vh",
   forceProgress,
   preview = false,
@@ -196,14 +198,53 @@ export default function SakuraEditorialPoster({
     <section
       ref={trackRef}
       className={`sakura-poster-track ${fillViewport ? "sakura-poster-fill" : ""} ${className}`}
+      data-phase={revealProgress >= 0.94 ? "released" : "sealed"}
       style={{ height: useSticky ? height : undefined }}
     >
       <div className={`sakura-poster-sticky ${useSticky ? "is-sticky" : ""}`} style={{ height: panelHeight }}>
         <article className="sakura-poster-frame">
           <div className="sakura-poster-visual">
-            <OptimizedImage className="sakura-poster-scene" src={sceneSrc} alt={sceneAlt} priority sizes="100vw" draggable="false" />
-            <PosterTitle title={title} progress={revealProgress / 0.4} />
-            {foregroundSrc && <OptimizedImage className="sakura-poster-foreground" src={foregroundSrc} alt={foregroundAlt} priority sizes="100vw" draggable="false" />}
+            <OptimizedImage
+              className="sakura-poster-scene"
+              src={sceneSrc}
+              alt={sceneAlt}
+              priority
+              sizes="100vw"
+              draggable="false"
+              style={releaseWords ? {
+                transform: `scale(${1.05 + revealProgress * 0.1}) translate3d(0, ${-revealProgress * 3}%, 0)`,
+              } : undefined}
+            />
+            {releaseWords ? (
+              <>
+                <h1
+                  className="sakura-poster-release-title"
+                  aria-label={`${releaseWords[0]} ${releaseWords[1]}`}
+                  style={{ opacity: 1 - clamp01(revealProgress / 0.82) }}
+                >
+                  <span aria-hidden="true" style={{ transform: `translate3d(${-revealProgress * 3}vw, 0, 0)` }}>{releaseWords[0]}</span>
+                  <span aria-hidden="true" style={{ transform: `translate3d(${revealProgress * 3}vw, 0, 0)` }}>{releaseWords[1]}</span>
+                </h1>
+                <div className="sakura-poster-scroll-cue" aria-hidden="true" style={{ opacity: 1 - clamp01(revealProgress / 0.82) }}>
+                  <span>{scrollCue}</span>
+                  <span className="sakura-poster-scroll-track"><span style={{ transform: `scaleX(${revealProgress})` }} /></span>
+                  <span>↓</span>
+                </div>
+              </>
+            ) : (
+              <PosterTitle title={title} progress={revealProgress / 0.4} />
+            )}
+            {foregroundSrc && <OptimizedImage
+              className={`sakura-poster-foreground${releaseWords ? " sakura-poster-foreground--behind" : ""}`}
+              src={foregroundSrc}
+              alt={foregroundAlt}
+              priority
+              sizes="100vw"
+              draggable="false"
+              style={releaseWords ? {
+                transform: `translate3d(-40%, ${-revealProgress * 12}%, 0) scale(${1 + revealProgress * 0.12})`,
+              } : undefined}
+            />}
             <div className="sakura-poster-image-wash" aria-hidden="true" />
           </div>
           <div className="sakura-poster-copy" style={{ transform: `translate3d(0, ${(1 - copyProgress) * 100}%, 0)` }}>
@@ -213,9 +254,13 @@ export default function SakuraEditorialPoster({
             <h2>{headline}</h2>
             <p className="sakura-poster-body">{body}</p>
             <p className="sakura-poster-subheadline">{subheadline}</p>
-            <div className="sakura-poster-footer">
-              <span>{footerLeft}</span><span>{footerCenter}</span><span>{footerRight}</span>
-            </div>
+            {(footerLeft || footerCenter || footerRight) && (
+              <div className="sakura-poster-footer">
+                {footerLeft && <span>{footerLeft}</span>}
+                {footerCenter && <span>{footerCenter}</span>}
+                {footerRight && <span>{footerRight}</span>}
+              </div>
+            )}
             {socialHandle && <span className="sakura-poster-handle">{socialHandle}</span>}
           </div>
         </article>

@@ -337,8 +337,8 @@
 }
 
 .sakura-poster-release-title > span:last-child {
-  justify-self: start;
-  margin-left: clamp(160px, 18vw, 260px);
+  justify-self: end;
+  margin-right: clamp(72px, 10vw, 144px);
   text-align: right;
   font-family: "Shippori Mincho", serif;
   font-weight: 600;
@@ -393,7 +393,7 @@
   }
 
   .sakura-poster-release-title > span:last-child {
-    margin-left: 0;
+    margin-right: clamp(24px, 6vw, 42px);
   }
 
   .sakura-poster-scroll-cue {

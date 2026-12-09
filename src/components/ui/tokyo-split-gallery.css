@@ -245,6 +245,18 @@
   line-height: 1.55;
 }
 
+.tokyo-photo-viewer__credit {
+  color: #f5dce5;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tokyo-photo-viewer__credit:hover,
+.tokyo-photo-viewer__credit:focus-visible {
+  color: #fff9ea;
+}
+
 .tokyo-photo-viewer__address {
   display: inline-flex;
   align-items: flex-start;

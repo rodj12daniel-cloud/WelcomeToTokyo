@@ -88,7 +88,7 @@ const places = [
     tag: "ENERGY",
     area: "SHIBUYA, TOKYO",
     hours: "OPEN LATE",
-    description: "Neon, movement, music and the constant rhythm of Tokyo after dark.",
+    description: "The crossing and surrounding streets capture Tokyo's energy in motion.",
     image: TOKYO_PHOTOS.shibuya,
   },
   {
@@ -186,6 +186,7 @@ const extendedJapaneseCopy = {
   "Leave the noise behind and walk beneath the enormous torii gates and forest canopy.": "にぎわいをはなれて、おおきなとりいともりのなかをあるきましょう。",
   "Explore Daikanyama": "だいかんやまをめぐる",
   "Independent fashion, design stores, coffee and some of Tokyo's most relaxed streets.": "こせいてきなふくやざっか、こーひー。とうきょうでもとくにおだやかなまちです。",
+  "The crossing and surrounding streets capture Tokyo's energy in motion.": "スクランブル交差点とその周辺の街並みから、東京の活気を感じられます。",
   "See Shibuya after dark": "よるのしぶやをあるく",
   "Cross the scramble, follow the neon and discover the streets beyond the famous intersection.": "こうさてんをわたり、ねおんをたどって、そのさきのみちをみつけましょう。",
   "Slow down in Tokyo": "とうきょうでひとやすみ",
@@ -240,7 +241,7 @@ const extendedJapaneseCopy = {
   "DAIKANYAMA / T-SITE": "だいかんやま / てぃーさいと",
   "TOKYO TOWER": "とうきょうたわー",
   "SHINJUKU STREETS": "しんじゅくのまち",
-  "KABUKICHO / SHOPFRONT": "かぶきちょう / みせ",
+  "KABUKICHO / NEON STREETS": "かぶきちょう / ねおんのまち",
   "TOKYO BY TRAIN": "でんしゃでめぐるとうきょう",
   "A TASTE OF TOKYO": "とうきょうのあじ",
   "CITY, THEN GREEN": "まちなかからみどりへ",
@@ -490,7 +491,6 @@ const japaneseUiOverrides = {
   "TOKYO / FOOD": "東京 / 食",
   "TOKYO / IN MOTION": "東京 / 動き続ける街",
   "TOKYO / NAVIGATION": "東京 / ナビゲーション",
-  "TOKYO / SOUNDTRACK": "東京 / サウンドトラック",
   "TOKYO / TRANSPORT": "東京 / 交通",
   "TOKYO METRO": "東京メトロ",
   "TOKYO TRAIN GUIDE": "東京の鉄道ガイド",
@@ -1052,6 +1052,14 @@ function useCopy() {
   return (text) => japanese ? getJapaneseCopy(text) : text;
 }
 
+const KABUKICHO_PHOTO = {
+  title: "KABUKICHO / NEON STREETS",
+  location: "Kabukicho, Shinjuku",
+  image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Kabukicho_red_gate_and_colorful_neon_street_signs_at_night%2C_Shinjuku%2C_Tokyo%2C_Japan.jpg/1920px-Kabukicho_red_gate_and_colorful_neon_street_signs_at_night%2C_Shinjuku%2C_Tokyo%2C_Japan.jpg",
+  credit: "Photo: Basile Morin · CC BY-SA 4.0",
+  creditUrl: "https://commons.wikimedia.org/wiki/File:Kabukicho_red_gate_and_colorful_neon_street_signs_at_night,_Shinjuku,_Tokyo,_Japan.jpg",
+};
+
 const gallery = [
   { number: "01 / 12", title: "SHIBUYA CROSSING", location: "Shibuya Crossing", category: "CITY", fit: "contain", image: TOKYO_PHOTOS.shibuya },
   { number: "02 / 12", title: "SENSO-JI / ASAKUSA", location: "Asakusa", category: "CULTURE", fit: "contain", image: TOKYO_PHOTOS.sensoJi },
@@ -1111,10 +1119,6 @@ function Header({ onMenu, onPlay, path, menuOpen, navVisible }) {
 
   return (
     <header className={`site-header${navVisible ? " is-visible" : ""}${menuOpen ? " is-menu-open" : ""}`}>
-      <a className="brand" href="/">
-        {t("TOKYO")}
-      </a>
-
       <nav className="desktop-nav">
         <a href="/">{t("HOME")}</a>
         <a href="/things-to-do">{t("THINGS TO DO")}</a>
@@ -1269,9 +1273,7 @@ function StickyTokyoGallery() {
     ...gallery.slice(7, 10),
     {
       number: "11 / 12",
-      title: "KABUKICHO / SHOPFRONT",
-      location: "Kabukicho, Shinjuku",
-      image: "/images/tokyo/kabukicho-shopfront.png",
+      ...KABUKICHO_PHOTO,
     },
   ];
 
@@ -1330,8 +1332,6 @@ function MusicPrompt({ onPlay, active }) {
       </div>
 
       <div className="music-content">
-        <span className="section-label">{t("TOKYO / SOUNDTRACK")}</span>
-
         <h2>
           {t("wanna feel")}
           <br />
@@ -2742,15 +2742,17 @@ function ThingsToDo() {
   ];
   const photos = gallery.slice(0, 8).map((photo, index) => {
     const isKabukichoReplacement = index === 0;
-    const title = isKabukichoReplacement ? "KABUKICHO / SHOPFRONT" : photo.title;
-    const location = isKabukichoReplacement ? "Kabukicho, Shinjuku" : photo.location;
+    const title = isKabukichoReplacement ? KABUKICHO_PHOTO.title : photo.title;
+    const location = isKabukichoReplacement ? KABUKICHO_PHOTO.location : photo.location;
     return {
-      src: isKabukichoReplacement ? "/images/tokyo/kabukicho-shopfront.png" : photo.image,
+      src: isKabukichoReplacement ? KABUKICHO_PHOTO.image : photo.image,
       alt: `${t(title)} — ${t(location)}`,
       title: t(title),
       location: t(location),
       details: t(photoGuideDetails[index].details),
       address: photoGuideDetails[index].address,
+      credit: isKabukichoReplacement ? KABUKICHO_PHOTO.credit : undefined,
+      creditUrl: isKabukichoReplacement ? KABUKICHO_PHOTO.creditUrl : undefined,
     };
   });
 
@@ -3400,7 +3402,7 @@ function Footer() {
   const t = useCopy();
   return (
     <footer className="site-footer">
-      <div className="footer-brand-mark" aria-hidden="true">T</div>
+      <img className="footer-brand-mark" src="/images/tokyo-logo.png" alt="Tokyo logo" />
       <p className="footer-kicker">{t("TOKYO / BEYOND THE CITY")}</p>
       <nav className="footer-nav" aria-label={t("Footer navigation")}>
         <a href="/">{t("HOME")}</a>

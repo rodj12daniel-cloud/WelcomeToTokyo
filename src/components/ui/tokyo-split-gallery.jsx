@@ -333,6 +333,16 @@ export default function TokyoSplitGallery({
                   <strong id="tokyo-photo-viewer-title">{selectedPhoto.title || selectedPhoto.alt}</strong>
                   {selectedPhoto.location && <span className="tokyo-photo-viewer__location">{selectedPhoto.location}</span>}
                   {selectedPhoto.details && <p className="tokyo-photo-viewer__details">{selectedPhoto.details}</p>}
+                  {selectedPhoto.credit && selectedPhoto.creditUrl && (
+                    <a
+                      className="tokyo-photo-viewer__credit"
+                      href={selectedPhoto.creditUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {selectedPhoto.credit}
+                    </a>
+                  )}
                   {selectedPhoto.address && (
                     <a
                       className="tokyo-photo-viewer__address"
